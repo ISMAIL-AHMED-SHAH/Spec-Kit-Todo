@@ -1,50 +1,74 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+
+- Version change: none -> 1.0.0
+-- Modified principles: template placeholders -> Clean Code; Next.js Best Practices; Simple UX; Responsive Design; Minimal Dependencies; No Testing (NEW, supersedes others)
+- Added sections: Runtime Stack Requirements
+- Removed sections: none (template placeholders resolved)
+- Templates requiring updates: ✅ .specify/templates/plan-template.md
+						   ✅ .specify/templates/spec-template.md
+						   ✅ .specify/templates/tasks-template.md
+- Follow-up TODOs: RATIFICATION_DATE is unknown and marked TODO(RATIFICATION_DATE)
+-->
+
+# todo Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Clean Code
+All code in this repository MUST be written with clarity, readability, and maintainability as primary goals. Files, functions, and components MUST have a single clear responsibility. Naming MUST be explicit. Comments are allowed only to explain *why* (not *what*). Refactoring to reduce complexity is REQUIRED when code becomes hard to follow.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Rationale: Clean code reduces cognitive load, speeds onboarding, and lowers technical debt.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Next.js Best Practices
+The project MUST follow Next.js idioms and performance best practices for the version declared in `package.json` (see Runtime Stack Requirements). Server and client boundaries MUST be explicit: data fetching SHOULD use Next.js data fetching patterns; pages and routing MUST follow the framework conventions; avoid frameworks or patterns that fight Next.js defaults.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Rationale: Using framework conventions improves performance, DX, and reduces surprising behavior.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Simple UX
+User interactions MUST be simple and predictable. UI components SHOULD prefer clarity over cleverness. Interactions MUST be accessible (semantic HTML, ARIA where necessary) and prioritize keyboard and screen-reader users.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Rationale: Simple, accessible UX reduces user errors and support overhead.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Responsive Design
+All public UI MUST be responsive and usable on a range of viewports (mobile → desktop). Layouts MUST adapt gracefully; breakpoints and fluid spacing MUST be documented in design tokens or Tailwind config.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Rationale: Users access the app from varied devices; responsive design is required for broad usability.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Minimal Dependencies
+Dependencies MUST be minimized. Add a dependency only when the functionality cannot be implemented simply and safely in-house. New dependencies MUST be audited for maintenance activity, size, and security surface.
+
+Rationale: Fewer dependencies reduce maintenance burden, bundle size, and supply-chain risk.
+
+### No Testing (NON-NEGOTIABLE)
+Automated tests are PROHIBITED for this project unless the constitution is explicitly amended. This includes unit tests, integration tests, end-to-end (E2E) tests, and automated contract tests. All verification MUST be manual, documented acceptance criteria, and/or exploratory QA steps.
+
+Rationale: The project prioritizes minimal infra and execution speed; this rule supersedes any conflicting guidance in templates or workflows.
+
+## Runtime Stack Requirements
+The repository MUST use the versions declared in `package.json`:
+- Next.js: `16.0.3`
+- React: `19.2.0`
+- Tailwind CSS: `^4` (see `devDependencies.tailwindcss`)
+
+Any change to these packages MUST be accompanied by an explicit constitution amendment (MINOR version bump) explaining compatibility testing and migration steps.
+
+## Development Workflow
+- Code reviews are REQUIRED for all changes; reviewers MUST verify principle compliance (Clean Code, Minimal Dependencies, No Testing, etc.).
+- Linting and formatting SHOULD be enforced via CI/lint scripts, but test-run gates MUST NOT introduce automated test execution since tests are prohibited.
+- Releases and versioning MUST follow semantic versioning for code; constitution changes follow the Governance section below.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+Amendments to this constitution MUST be documented in a PR that includes:
+- Rationale for the change
+- Impact analysis and migration plan
+- Version bump recommendation (MAJOR/MINOR/PATCH) with reasoning
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Approval: A constitution amendment requires approval from the project maintainers (listed in repository metadata) or a majority vote among active maintainers.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Versioning policy for constitution file:
+- MAJOR for breaking governance changes (removing or redefining non-negotiable principles)
+- MINOR for adding new principles or materially expanding guidance
+- PATCH for wording/clarity fixes
+
+**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE): provide original adoption date | **Last Amended**: 2025-11-19

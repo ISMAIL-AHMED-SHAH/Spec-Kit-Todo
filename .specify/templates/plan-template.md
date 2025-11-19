@@ -17,11 +17,11 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
+**Language/Version**: [e.g., JavaScript/TypeScript + Next.js 16.0.3 (see constitution) or NEEDS CLARIFICATION]  
+**Primary Dependencies**: [e.g., Next.js, React, Tailwind or NEEDS CLARIFICATION]  
+**Storage**: [if applicable, e.g., PostgreSQL, localStorage, files or N/A]  
+**Testing**: PROHIBITED by project constitution. Document manual acceptance steps and QA checklist instead.  
+**Target Platform**: [e.g., web (Next.js) or NEEDS CLARIFICATION]
 **Project Type**: [single/web/mobile - determines source structure]  
 **Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
 **Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
@@ -30,6 +30,8 @@
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+
+This project follows the repository constitution. Any plan that requires automated testing MUST include an explicit constitution amendment. The gate includes checks for: adherence to runtime stack versions, minimal dependencies, accessibility, responsive design, and the prohibition of automated tests.
 
 [Gates determined based on constitution file]
 
@@ -63,10 +65,8 @@ src/
 ├── cli/
 └── lib/
 
-tests/
-├── contract/
-├── integration/
-└── unit/
+tests/  # NOTE: Automated tests are PROHIBITED by constitution; keep this directory only for manual QA notes if needed
+├── manual/  # manual QA checklists and exploratory test notes
 
 # [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
 backend/
@@ -81,7 +81,7 @@ frontend/
 │   ├── components/
 │   ├── pages/
 │   └── services/
-└── tests/
+└── manual-qas/  # manual verification checklists; do NOT add automated tests
 
 # [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
 api/
